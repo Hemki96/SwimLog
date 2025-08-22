@@ -1,0 +1,104 @@
+# SwiftFormat Configuration for SwimLog Pro
+# Ensures consistent code formatting across the project
+
+# MARK: - Basic Formatting
+
+--indent 4
+--maxwidth 120
+--wraparguments before-first
+--wrapparameters before-first
+--wraparray before-first
+--wrapdictionary before-first
+--wrapcollections before-first
+--wrapconditions before-first
+--wraptypealiases before-first
+--wrapattributes before-first
+--wrapternary before-first
+
+# MARK: - Spacing
+
+--trimwhitespace always
+--insertlines enabled
+--removelines enabled
+--allman false
+--wraparguments closure-only
+--wrapparameters closure-only
+--wraparray closure-only
+--wrapdictionary closure-only
+--wrapcollections closure-only
+--wrapconditions closure-only
+--wraptypealiases closure-only
+--wrapattributes closure-only
+--wrapternary closure-only
+
+# MARK: - Line Breaks
+
+--linebreaks lf
+--semicolons never
+--commas always
+--decimalgrouping 3,4
+--binarygrouping 4,8
+--octalgrouping 4,8
+--hexgrouping 4,8
+--fractiongrouping enabled
+--exponentgrouping enabled
+--hexliteralcase uppercase
+--exponentcase lowercase
+--decimalgroupingseparator _
+
+# MARK: - Imports
+
+--importgrouping testable-bottom
+--sortimports enabled
+--groupedimports enabled
+
+# MARK: - Comments
+
+--comments ignore
+--doccomments preserve
+--header strip
+--ifdef no-indent
+--markcategories always
+--marks enabled
+
+# MARK: - Braces
+
+--braces always
+--elseposition same-line
+--emptybraces spaced
+--emptybraces spacing
+--indentcase false
+--indentstrings false
+--xcodeindentation enabled
+
+# MARK: - Operators
+
+--operatorfunc spaced
+--precedencegroup spacing
+--ranges spaced
+--trimwhitespace always
+
+# MARK: - Literals
+
+--literals decimal
+--exponentcase lowercase
+--hexliteralcase uppercase
+--fractiongrouping enabled
+--exponentgrouping enabled
+
+# MARK: - SwiftUI Specific
+
+--swiftversion 5.9
+--swiftoutput enabled
+
+# MARK: - Excluded Files
+
+--exclude Pods,Carthage,.build,DerivedData,*.generated.swift,Tests,UITests
+
+# MARK: - Output
+
+--output stdout
+--verbose false
+--quiet false
+--lint false
+--lintoptions ""

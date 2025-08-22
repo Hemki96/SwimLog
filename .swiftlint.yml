@@ -1,0 +1,118 @@
+# SwiftLint Configuration for SwimLog Pro
+# Enforces code quality and consistency
+
+disabled_rules:
+  # Temporarily disabled during refactoring
+  - trailing_whitespace
+  - line_length
+  - function_body_length
+  - type_body_length
+  - file_length
+
+opt_in_rules:
+  - array_init
+  - closure_end_indentation
+  - closure_spacing
+  - collection_alignment
+  - contains_over_filter_count
+  - contains_over_filter_is_empty
+  - contains_over_range_nil_comparison
+  - empty_count
+  - empty_string
+  - enum_case_associated_values_count
+  - fatal_error_message
+  - first_where
+  - force_unwrapping
+  - implicitly_unwrapped_optional
+  - last_where
+  - legacy_random
+  - literal_expression_end_indentation
+  - multiline_arguments
+  - multiline_parameters
+  - operator_usage_whitespace
+  - overridden_super_call
+  - pattern_matching_keywords
+  - prefer_self_type_over_type_of_self
+  - redundant_nil_coalescing
+  - redundant_type_annotation
+  - sorted_first_last
+  - static_operator
+  - strict_fileprivate
+  - toggle_bool
+  - unneeded_parentheses_in_closure_argument
+  - vertical_parameter_alignment_on_call
+  - yoda_condition
+
+# MARK: - Rules Configuration
+
+# Line length (temporarily increased during refactoring)
+line_length:
+  warning: 120
+  error: 150
+
+# Function and type body length
+function_body_length:
+  warning: 50
+  error: 100
+
+type_body_length:
+  warning: 300
+  error: 500
+
+file_length:
+  warning: 500
+  error: 1000
+
+# Force unwrapping (critical for safety)
+force_unwrapping:
+  severity: error
+
+# Implicitly unwrapped optionals
+implicitly_unwrapped_optional:
+  severity: error
+
+# MARK: - Custom Rules
+
+custom_rules:
+  # Ensure @MainActor on UI components
+  main_actor_ui:
+    name: "Main Actor UI"
+    regex: "struct.*View.*View"
+    message: "UI components should be marked with @MainActor"
+    severity: warning
+
+  # Prevent print statements
+  no_print:
+    name: "No Print Statements"
+    regex: "\\bprint\\("
+    message: "Use LogService instead of print() statements"
+    severity: error
+
+  # Ensure proper error handling
+  proper_error_handling:
+    name: "Proper Error Handling"
+    regex: "catch\\s*{[^}]*print\\("
+    message: "Use LogService.error() for error logging"
+    severity: warning
+
+# MARK: - Excluded Paths
+
+excluded:
+  - Pods
+  - Carthage
+  - .build
+  - DerivedData
+  - *.generated.swift
+  - Tests
+  - UITests
+
+# MARK: - Analyzer Rules
+
+analyzer_rules:
+  - unused_declaration
+  - unused_import
+  - unused_private_declaration
+
+# MARK: - Reporter Configuration
+
+reporter: "xcode"
